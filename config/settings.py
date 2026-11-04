@@ -23,7 +23,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
 
     "rest_framework",
-     "rest_framework_simplejwt",
+    "rest_framework_simplejwt",
     "users",
 ]
 
@@ -97,18 +97,18 @@ MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
 
-# Email Configuration — Gmail SMTP (Direct)
+# -----------------------------------------------------------------
 EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+
 EMAIL_HOST = "smtp.gmail.com"
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
-
+EMAIL_USE_SSL = False
 
 EMAIL_HOST_USER = "shivamtalk12@gmail.com"
-EMAIL_HOST_PASSWORD = "jimrafmtodxwiqct" 
+EMAIL_HOST_PASSWORD = "jimrafmtodxwiqct"
 
-DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
-EMAIL_TIMEOUT = 10
+DEFAULT_FROM_EMAIL = "shivamsaini9728@gmail.com"
 
 
 
@@ -124,6 +124,6 @@ REST_FRAMEWORK = {
 }
 
 SIMPLE_JWT = {
-    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=30),
+    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=60),
     "REFRESH_TOKEN_LIFETIME": timedelta(days=1),
 }
