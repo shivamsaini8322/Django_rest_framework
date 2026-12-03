@@ -1,42 +1,255 @@
 
 from django.urls import path
-from .views import *
+
+from .views import (
+    UserListCreateAPIView,
+    UserDetailAPIView,
+    UserProfileDetailAPIView,
+    AvailableTeamLeadersAPIView,
+    ClientListCreateAPIView,
+    ClientDetailAPIView,
+    ProjectListCreateAPIView,
+    ProjectDetailAPIView,
+    LoginAPIView,
+    SendOTPAPIView,
+    VerifyOTPAPIView,
+    ForgotPasswordAPIView,
+    ResetPasswordAPIView,
+    ProfileListAPIView,
+    ProfileDetailAPIView,
+    ProfileUsersAPIView,
+    UserRestoreAPIView,
+    ClientRestoreAPIView,
+    ProjectRestoreAPIView,
+    ProjectTaskListCreateAPIView,
+    ProjectTaskDetailAPIView,
+    TaskCommentListCreateAPIView,
+    ProjectTypeListCreateAPIView,
+    ProjectTypeDetailAPIView,
+    ProjectStatusListCreateAPIView,
+    ProjectStatusDetailAPIView,
+    TaskStatusListCreateAPIView,
+    TaskStatusDetailAPIView,
+    ProjectMappingListCreateAPIView,
+)
+
+from .exceptions import invalid_api_url
+
 
 urlpatterns = [
+
     # User CRUD APIs
-    path('users/', UserListCreateAPIView.as_view(), name='user-list-create'),
-    path('users/<int:pk>/', UserDetailAPIView.as_view(), name='user-detail'),
+    path(
+        'users/',
+        UserListCreateAPIView.as_view(),
+        name='user-list-create'
+    ),
+
+    path(
+        'users/<int:pk>/',
+        UserDetailAPIView.as_view(),
+        name='user-detail'
+    ),
+
+    path(
+        'users/<int:pk>/profile/',
+        UserProfileDetailAPIView.as_view(),
+        name='user-profile-detail'
+    ),
+
+    # Available Team Leaders API
+    path(
+        'available-team-leaders/',
+        AvailableTeamLeadersAPIView.as_view(),
+        name='available-team-leaders'
+    ),
+
+    # User Restore APIs
+    path(
+        'users/restore/',
+        UserRestoreAPIView.as_view(),
+        name='user-restore'
+    ),
+
+    path(
+        'users/<int:pk>/restore/',
+        UserRestoreAPIView.as_view(),
+        name='user-restore-detail'
+    ),
 
     # Authentication APIs
-    path('auth/login/', LoginAPIView.as_view(), name='login'),
-    path('auth/send-otp/', SendOTPAPIView.as_view(), name='send-otp'),
-    path('auth/verify-otp/', VerifyOTPAPIView.as_view(), name='verify-otp'),
-    path('auth/forgot-password/', ForgotPasswordAPIView.as_view(), name='forgot-password'),
-    path('auth/reset-password/', ResetPasswordAPIView.as_view(), name='reset-password'),
+    path(
+        'auth/login/',
+        LoginAPIView.as_view(),
+        name='login'
+    ),
 
-    # Client APIs
-    path('clients/', ClientListCreateAPIView.as_view(), name='client-list-create'),
-    path('clients/<int:pk>/', ClientDetailAPIView.as_view(), name='client-detail'),
-    path('clients/<int:pk>/restore/', ClientRestoreAPIView.as_view(), name='client-restore'),
+    path(
+        'auth/send-otp/',
+        SendOTPAPIView.as_view(),
+        name='send-otp'
+    ),
+
+    path(
+        'auth/verify-otp/',
+        VerifyOTPAPIView.as_view(),
+        name='verify-otp'
+    ),
+
+    path(
+        'auth/forgot-password/',
+        ForgotPasswordAPIView.as_view(),
+        name='forgot-password'
+    ),
+
+    path(
+        'auth/reset-password/',
+        ResetPasswordAPIView.as_view(),
+        name='reset-password'
+    ),
+
+    # Project Restore API
+    path(
+        'projects/restore/',
+        ProjectRestoreAPIView.as_view(),
+        name='project-restore'
+    ),
+
+    # Project CRUD APIs
+    path(
+        'projects/',
+        ProjectListCreateAPIView.as_view(),
+        name='project-list-create'
+    ),
+
+    path(
+        'projects/<int:pk>/',
+        ProjectDetailAPIView.as_view(),
+        name='project-detail'
+    ),
+
+    # Project Mapping API
+    path(
+        'project-mappings/',
+        ProjectMappingListCreateAPIView.as_view(),
+        name='project-mapping-list-create'
+    ),
+
+    # Project Percentage API
+    path(
+        'project-percentage/<int:project_id>/',
+        ProjectMappingListCreateAPIView.project_percentage,
+        name='project-percentage'
+    ),
+
+    # Project Task APIs
+    path(
+        'projects/tasks/',
+        ProjectTaskListCreateAPIView.as_view(),
+        name='project-task-list-create'
+    ),
+
+    path(
+        'projects/tasks/<int:pk>/',
+        ProjectTaskDetailAPIView.as_view(),
+        name='project-task-detail'
+    ),
+
+    # Task Comment API
+    path(
+        'task-comments/',
+        TaskCommentListCreateAPIView.as_view(),
+        name='task-comment-list-create'
+    ),
 
     # Profile APIs
-    path('profiles/', ProfileListCreateAPIView.as_view(), name='profile-list-create'),
-    path('profiles/<int:pk>/', ProfileDetailAPIView.as_view(), name='profile-detail'),
+    path(
+        'profiles/',
+        ProfileListAPIView.as_view(),
+        name='profile-list'
+    ),
 
-    # Project APIs
-    path('projects/', ProjectListCreateAPIView.as_view(), name='managed-project-list-create'),
-    path('projects/<int:pk>/', ProjectDetailAPIView.as_view(), name='managed-project-detail'),
-    path('projects/<int:pk>/restore/', ManagedProjectRestoreAPIView.as_view(), name='project-restore'),
-    path("projects/", ProjectListCreateAPIView.as_view(), name="project-list-create"),
+    path(
+        'profiles/<str:pk>/',
+        ProfileDetailAPIView.as_view(),
+        name='profile-detail'
+    ),
 
-    # Project attachment APIs
-    path('projects/attachments/', ManagedProjectAttachmentListCreateAPIView.as_view(), name='managed-project-attachments'),
-    path('projects/attachments/<int:pk>/delete/', ManagedProjectAttachmentHardDeleteAPIView.as_view(), name='managed-project-attachment-hard-delete'),
+    # Client Restore APIs
+    path(
+        'clients/restore/',
+        ClientRestoreAPIView.as_view(),
+        name='client-restore'
+    ),
 
-    # User restore API
-    path('users/<int:pk>/restore/', UserRestoreAPIView.as_view(), name='user-restore'),
+    path(
+        'clients/<int:pk>/restore/',
+        ClientRestoreAPIView.as_view(),
+        name='client-restore-detail'
+    ),
 
-    path('clients/<int:pk>/restore/', ClientRestoreAPIView.as_view(), name='client-restore'),
+    # Client CRUD APIs
+    path(
+        'clients/',
+        ClientListCreateAPIView.as_view(),
+        name='client-list-create'
+    ),
 
-    path('projects/<int:pk>/restore/', ManagedProjectRestoreAPIView.as_view(), name='user-restore'),
+    path(
+        'clients/<int:pk>/',
+        ClientDetailAPIView.as_view(),
+        name='client-detail'
+    ),
+
+    # Project Type APIs
+    path(
+        'project-types/',
+        ProjectTypeListCreateAPIView.as_view(),
+        name='project-type-list-create'
+    ),
+
+    path(
+        'project-types/<int:pk>/',
+        ProjectTypeDetailAPIView.as_view(),
+        name='project-type-detail'
+    ),
+
+    # Project Status APIs
+    path(
+        'project-statuses/',
+        ProjectStatusListCreateAPIView.as_view(),
+        name='project-status-list-create'
+    ),
+
+    path(
+        'project-statuses/<int:pk>/',
+        ProjectStatusDetailAPIView.as_view(),
+        name='project-status-detail'
+    ),
+
+    # Task Status APIs
+    path(
+        'task-statuses/',
+        TaskStatusListCreateAPIView.as_view(),
+        name='task-status-list-create'
+    ),
+
+    path(
+        'task-statuses/<int:pk>/',
+        TaskStatusDetailAPIView.as_view(),
+        name='task-status-detail'
+    ),
+     path(
+    'tasks/',
+    ProjectTaskListCreateAPIView.as_view(),
+    name='task-list'
+),
+
+    # Invalid API URL
+    path(
+        '<path:invalid_path>',
+        invalid_api_url,
+        name='invalid-api-url'
+    ),
+
 ]
